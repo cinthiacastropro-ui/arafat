@@ -52,11 +52,21 @@ export function SingleFileModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kotha-single-file.html';
+    a.download = 'index.html';
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  };
+
+  const handleCopyDomain = async () => {
+    try {
+      await navigator.clipboard.writeText('cinthiacastropro-ui.github.io');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -156,16 +166,31 @@ export function SingleFileModal({
         {/* Body */}
         <div className="flex-1 overflow-auto p-6 space-y-5 bg-surface">
           {tab === 'rules' && (
-            <div className="space-y-2 text-sm text-ink-muted">
+            <div className="space-y-3 text-sm text-ink-muted">
               <p className="font-semibold text-ink">
-                Firebase Console-এ (প্রজেক্ট: <span className="font-mono">arafat-a9c56</span>) যা চালু রাখতে হবে:
+                GitHub Pages (<span className="font-mono text-xs">arafat</span>) ও Firebase Console (<span className="font-mono text-xs">arafat-a9c56</span>) সেটআপ:
               </p>
-              <ol className="list-decimal pl-5 space-y-1.5 leading-relaxed">
+              <ol className="list-decimal pl-5 space-y-2 leading-relaxed">
+                <li>
+                  এই মডালের <strong className="text-ink">HTML ডাউনলোড</strong> বাটন থেকে পাওয়া <code className="font-mono text-xs bg-surface-muted px-1.5 py-0.5 rounded">index.html</code> ফাইলটি আপনার GitHub রিপোজিটরি <code className="font-mono text-xs bg-surface-muted px-1.5 py-0.5 rounded">arafat</code>-এর রুট ফোল্ডারে আপলোড করুন (সরাসরি <code className="font-mono text-xs">src/main.tsx</code> সহ React ফোল্ডার আপলোড করলে সাদা পেজ দেখাবে)।
+                </li>
                 <li>
                   <strong className="text-ink">Authentication → Sign-in method</strong> থেকে <strong>Google</strong> এবং <strong>Email/Password</strong> চালু (Enable) করুন।
                 </li>
-                <li>
-                  <strong className="text-ink">Authentication → Settings → Authorized domains</strong>-এ আপনার ওয়েবসাইটের ডোমেইন যোগ করুন (লোকালহোস্ট সাধারণত আগেই থাকে)।
+                <li className="space-y-1.5">
+                  <div>
+                    <strong className="text-ink">Authentication → Settings → Authorized domains</strong>-এ শুধু নিচের ডোমেইনটি যোগ করুন (<code className="font-mono text-xs">https://</code> বা <code className="font-mono text-xs">/arafat/</code> ছাড়া):
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-canvas border border-line">
+                    <code className="font-mono text-xs text-ink">cinthiacastropro-ui.github.io</code>
+                    <button
+                      type="button"
+                      onClick={handleCopyDomain}
+                      className="text-xs font-medium text-accent hover:underline cursor-pointer whitespace-nowrap"
+                    >
+                      কপি
+                    </button>
+                  </div>
                 </li>
                 <li>
                   <strong className="text-ink">Firestore Database → Rules</strong>-এ নিচের সিকিউরিটি রুলস পেস্ট করে Publish করুন (পাবলিক পোস্ট শেয়ার করার আগে রুলস ভালোভাবে রিভিউ করে নিন)।

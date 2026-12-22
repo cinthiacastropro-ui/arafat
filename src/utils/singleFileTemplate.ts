@@ -610,6 +610,7 @@ export const SINGLE_FILE_HTML = String.raw`<!doctype html>
 
     function friendlyError(err) {
       const code = err?.code || "";
+      const host = window.location.hostname || "cinthiacastropro-ui.github.io";
       const map = {
         "auth/invalid-email": "সঠিক ইমেইল ঠিকানা লিখুন।",
         "auth/wrong-password": "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।",
@@ -618,9 +619,11 @@ export const SINGLE_FILE_HTML = String.raw`<!doctype html>
         "auth/email-already-in-use": "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে।",
         "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
         "auth/popup-closed-by-user": "গুগল লগইন পপ-আপ বন্ধ করা হয়েছে।",
-        "auth/unauthorized-domain": "এই ডোমেইনটি Firebase Console → Authorized domains-এ যোগ করুন।",
-        "auth/operation-not-allowed": "Firebase Console → Authentication → Sign-in method চালু করুন।",
-        "permission-denied": "Firestore Security Rules থেকে অনুমতি পাওয়া যায়নি।",
+        "auth/popup-blocked": "ব্রাউজার পপ-আপ ব্লক করেছে। পপ-আপ অনুমতি দিয়ে আবার চেষ্টা করুন।",
+        "auth/unauthorized-domain": "Firebase Console → Authentication → Settings → Authorized domains-এ শুধু এই ডোমেইনটি যোগ করুন: " + host,
+        "auth/operation-not-allowed": "Firebase Console → Authentication → Sign-in method থেকে Google ও Email/Password চালু করুন।",
+        "auth/network-request-failed": "ইন্টারনেট সংযোগে সমস্যা হচ্ছে। আবার চেষ্টা করুন।",
+        "permission-denied": "Firestore Security Rules থেকে অনুমতি পাওয়া যায়নি। Firebase Console → Firestore Database → Rules আপডেট করে Publish করুন।",
       };
       return map[code] || err?.message || "কোনো একটি সমস্যা হয়েছে।";
     }

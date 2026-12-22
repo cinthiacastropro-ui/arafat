@@ -23,8 +23,13 @@ export function getFriendlyFirebaseError(error: unknown): string {
       return 'গুগল লগইন পপ-আপ বন্ধ করা হয়েছে। আবার চেষ্টা করুন।';
     case 'auth/popup-blocked':
       return 'ব্রাউজার পপ-আপ ব্লক করেছে। পপ-আপ অনুমতি দিয়ে আবার চেষ্টা করুন।';
-    case 'auth/unauthorized-domain':
-      return 'এই ডোমেইনটি Firebase Console → Authentication → Settings → Authorized domains-এ যোগ করতে হবে।';
+    case 'auth/unauthorized-domain': {
+      const host =
+        typeof window !== 'undefined' && window.location?.hostname
+          ? window.location.hostname
+          : 'cinthiacastropro-ui.github.io';
+      return `এই ডোমেইনটি (${host}) Firebase Console → Authentication → Settings → Authorized domains-এ যোগ করুন (https:// বা /path ছাড়া)।`;
+    }
     case 'auth/operation-not-allowed':
       return 'Firebase Console → Authentication → Sign-in method থেকে এই লগইন পদ্ধতিটি চালু (Enable) করুন।';
     case 'auth/too-many-requests':
