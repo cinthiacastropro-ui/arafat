@@ -553,7 +553,6 @@ export const SINGLE_FILE_HTML = String.raw`<!doctype html>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -593,7 +592,6 @@ export const SINGLE_FILE_HTML = String.raw`<!doctype html>
     };
 
     const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
